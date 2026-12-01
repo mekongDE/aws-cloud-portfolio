@@ -1,7 +1,14 @@
 # AWS Cloud Portfolio
 
-Praxisprojekte rund um AWS, Terraform, Kubernetes, CI/CD und Monitoring. Die Umgebung läuft lokal mit LocalStack.
+Hands-on projects while I train as a cloud engineer. Everything runs locally with LocalStack, so no AWS costs.
 
-## Projekte
+## Projects
 
-- [01 – LocalStack und S3](01-localstack-s3/)
+| # | Project | Topics |
+|---|---|---|
+| 01 | [LocalStack S3](01-localstack-s3) | S3 buckets, AWS CLI |
+| 02 | [LocalStack IAM](02-localstack-iam) | IAM roles, least privilege |
+
+## Tools
+
+Docker, LocalStack, AWS CLI, PowerShell, Git
