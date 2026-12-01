@@ -2,9 +2,7 @@
 
 ## Goal
 
-Run LocalStack locally with Docker, point the AWS CLI at it, and create an S3 bucket with a test upload.
-
-> LocalStack is a local AWS emulation, not a real AWS production environment.
+Run [LocalStack](https://localstack.cloud/) locally with Docker, point the AWS CLI at it, and create an S3 bucket with a test upload. Everything runs locally, so no AWS account or costs are involved.
 
 ## What I did
 
@@ -15,25 +13,35 @@ Run LocalStack locally with Docker, point the AWS CLI at it, and create an S3 bu
 5. Uploaded a test file
 6. Verified the upload
 
-## Commands
+## Setup
 
-Start LocalStack (the auth token is read from an environment variable):
+Prerequisites: Docker, AWS CLI and a free LocalStack account. The auth token is stored in the environment variable `LOCALSTACK_AUTH_TOKEN`.
 
 ```powershell
 docker run --rm -it -p 4566:4566 -e LOCALSTACK_AUTH_TOKEN=$env:LOCALSTACK_AUTH_TOKEN localstack/localstack
 ```
 
-Point the AWS CLI at LocalStack, for example with the helper script from this repository:
+In a second terminal, point the AWS CLI at LocalStack:
 
 ```powershell
-. .\scripts\set-aws-env.ps1
+$env:AWS_ACCESS_KEY_ID="test"
+$env:AWS_SECRET_ACCESS_KEY="test"
+$env:AWS_DEFAULT_REGION="eu-central-1"
+$env:AWS_ENDPOINT_URL="http://localhost:4566"
 ```
 
-Create the bucket, upload a file and verify it:
+## Steps
+
+1. Create the bucket and check that it exists:
 
 ```powershell
 aws s3 mb s3://mein-erster-localstack-bucket
 aws s3 ls
+```
+
+2. Upload a test file and verify it:
+
+```powershell
 aws s3 cp testdatei.txt s3://mein-erster-localstack-bucket/
 aws s3 ls s3://mein-erster-localstack-bucket
 ```
@@ -44,24 +52,35 @@ The bucket `mein-erster-localstack-bucket` and the test file exist in the local 
 
 ## Screenshots
 
-| Step | Screenshot |
-|------|------------|
-| Docker version | ![Docker version](screenshots/01-docker-version.png) |
-| LocalStack running | ![LocalStack running](screenshots/02-localstack-ready.png) |
-| S3 bucket and upload | ![S3 bucket and upload](screenshots/03-s3-bucket-upload.png) |
+### 1. Docker version
+
+![Docker version](screenshots/01-docker-version.png)
+
+### 2. LocalStack running
+
+![LocalStack running](screenshots/02-localstack-ready.png)
+
+### 3. S3 bucket and upload
+
+![S3 bucket and upload](screenshots/03-s3-bucket-upload.png)
 
 ## Problem on first start
 
 LocalStack exited with exit code 55 ("License activation failed").
 
-**Cause:** Since March 2026, the `localstack/localstack:latest` image requires an auth token, even for community features. Without it, the container stops at startup.
+- **Cause:** Since March 2026, the `localstack/localstack:latest` image requires an auth token, even for community features. Without it, the container stops at startup.
+- **Solution:** Created a free LocalStack Hobby account, stored the token in the environment variable `LOCALSTACK_AUTH_TOKEN` and passed it to the container with `-e`. The token is not stored in this repository.
 
-**Solution:**
+## What I learned
 
-- Created a free LocalStack Hobby account.
-- Stored the auth token in the environment variable `LOCALSTACK_AUTH_TOKEN` and passed it to the container with `-e`.
-- The token is not stored in this repository.
+- LocalStack replaces real AWS for local practice. The AWS CLI only talks to it once `AWS_ENDPOINT_URL` points to `http://localhost:4566`.
+- Secrets such as the auth token belong in environment variables, never in the repository.
+- Exit codes and startup logs show the cause of a failed container quickly.
 
-## Note
+## Limitations
 
-LocalStack emulates AWS locally. This project is hands-on practice, not production operation on real AWS.
+LocalStack emulates AWS locally, so this is hands-on practice and not production operation on real AWS. Credentials in this setup are dummy values for local use only.
+
+## Next steps
+
+Create an IAM role with least-privilege access to this bucket (project 02).
