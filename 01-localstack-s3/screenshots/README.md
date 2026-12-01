@@ -24,10 +24,21 @@ aws s3 ls s3://mein-erster-localstack-bucket
 Der Bucket und die Testdatei sind in der lokalen LocalStack-Umgebung vorhanden.
 
 ## Screenshots
-![Docker-Version](01-docker-version.png)
-![LocalStack läuft](02-localstack-ready.png)
-![S3-Bucket und Upload](03-s3-bucket-upload.png)
+ **Docker-Version**  ![Docker-Version](01-docker-version.png) 
+ **LocalStack läuft**  ![LocalStack läuft](02-localstack-ready.png) 
+ **S3-Bucket und Upload**  ![S3-Bucket und Upload](03-s3-bucket-upload.png)
 
 ## Hinweis
+
 LocalStack ist eine lokale AWS-Emulation, kein echter AWS-Produktionsbetrieb.
- Beim ersten Start brach LocalStack mit Exit-Code 55 („License activation failed“) ab. Ursache: Seit 2026 braucht LocalStack einen Auth-Token. Lösung: Ich habe einen kostenlosen Hobby-Account angelegt und den Token als Umgebungsvariable gesetzt. Er ist nicht im Repository gespeichert.
+
+### Problem beim ersten Start
+
+- LocalStack brach mit Exit-Code 55 („License activation failed“) ab.
+- Ursache: Seit 2026 braucht LocalStack einen Auth-Token.
+
+### Lösung
+
+- Kostenlosen Hobby-Account angelegt.
+- Token als Umgebungsvariable gesetzt.
+- Der Token ist nicht im Repository gespeichert.
