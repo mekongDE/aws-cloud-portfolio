@@ -46,9 +46,9 @@ The bucket `mein-erster-localstack-bucket` and the test file exist in the local 
 
 | Step | Screenshot |
 |------|------------|
-| Docker version | ![Docker version](screenshots/docker-version.png) |
-| LocalStack running | ![LocalStack running](screenshots/docker-run.png) |
-| S3 bucket and upload | ![S3 bucket and upload](screenshots/aws-s3.png) |
+| Docker version | ![Docker version](screenshots/01-docker-version.png) |
+| LocalStack running | ![LocalStack running](screenshots/02-docker-run.png) |
+| S3 bucket and upload | ![S3 bucket and upload](screenshots/03-aws-s3.png) |
 
 ## Problem on first start
 
