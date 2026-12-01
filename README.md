@@ -4,8 +4,6 @@ Hands-on projects while I train as a cloud engineer. Everything runs locally wit
 
 ## Projects
 
-## Projects
-
 | # | Project | Topics |
 |---|---|---|
 | 01 | [LocalStack S3](01-localstack-s3) | S3 buckets, AWS CLI |
