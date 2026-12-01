@@ -30,3 +30,4 @@ Der Bucket und die Testdatei sind in der lokalen LocalStack-Umgebung vorhanden.
 
 ## Hinweis
 LocalStack ist eine lokale AWS-Emulation, kein echter AWS-Produktionsbetrieb.
+ Beim ersten Start brach LocalStack mit Exit-Code 55 („License activation failed“) ab. Ursache: Seit 2026 braucht LocalStack einen Auth-Token. Lösung: Ich habe einen kostenlosen Hobby-Account angelegt und den Token als Umgebungsvariable gesetzt. Er ist nicht im Repository gespeichert.
