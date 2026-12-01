@@ -25,8 +25,8 @@ Der Bucket und die Testdatei sind in der lokalen LocalStack-Umgebung vorhanden.
 
 ## Screenshots
 ![Docker-Version](01-docker-version.png)
-![LocalStack läuft](/02-localstack-ready.png)
-![S3-Bucket und Upload](screenshots/03-s3-bucket-upload.png)
+![LocalStack läuft](02-localstack-ready.png)
+![S3-Bucket und Upload](03-s3-bucket-upload.png)
 
 ## Hinweis
 LocalStack ist eine lokale AWS-Emulation, kein echter AWS-Produktionsbetrieb.
