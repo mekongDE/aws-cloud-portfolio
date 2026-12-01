@@ -1,0 +1,27 @@
+# AWS Portfolio – Schritt 1: LocalStack und S3
+
+## Ziel
+Ich habe LocalStack lokal gestartet und einen S3-Bucket erstellt.
+
+## Was ich gemacht habe
+- Docker geprüft
+- LocalStack mit Docker gestartet
+- AWS CLI auf LocalStack umgeleitet
+- S3-Bucket erstellt
+- Testdatei hochgeladen
+- Upload überprüft
+
+## Befehle
+```powershell
+docker run --rm -it -p 4566:4566 localstack/localstack
+aws s3 mb s3://mein-erster-localstack-bucket
+aws s3 ls
+aws s3 cp testdatei.txt s3://mein-erster-localstack-bucket/
+aws s3 ls s3://mein-erster-localstack-bucket
+```
+
+## Ergebnis
+Der Bucket und die Testdatei sind in der lokalen LocalStack-Umgebung vorhanden.
+
+## Hinweis
+LocalStack ist eine lokale AWS-Emulation, kein echter AWS-Produktionsbetrieb.
