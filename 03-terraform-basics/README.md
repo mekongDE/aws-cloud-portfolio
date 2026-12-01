@@ -26,8 +26,16 @@ aws s3 ls           # verify it is gone
 
 ## Screenshots
 
+### 1. Plan: preview of the changes
+
 ![terraform plan](screenshots/01-terraform-plan.png)
+
+### 2. Apply: bucket created and verified
+
 ![terraform apply and verification](screenshots/02-terraform-apply.png)
+
+### 3. Destroy: bucket removed and verified
+
 ![terraform destroy and verification](screenshots/03-terraform-destroy.png)
 
 ## What I learned
