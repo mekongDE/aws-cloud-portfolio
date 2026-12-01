@@ -61,7 +61,12 @@ aws iam list-attached-role-policies --role-name s3-bucket-rolle
 
 ## Screenshots
 
+### 1. Policy created
+
 ![Policy created](screenshots/01-create-policy.png)
+
+### 2. Policy attached to the role
+
 ![Policy attached to role](screenshots/02-list-attached-role-policies.png)
 
 ## What I learned
