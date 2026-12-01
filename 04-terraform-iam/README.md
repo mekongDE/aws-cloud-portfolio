@@ -1,4 +1,3 @@
-@'
 # 04 - Terraform IAM on LocalStack
 
 This project rebuilds the S3 bucket, IAM role and least-privilege policy from project 02 as Terraform code. Everything runs locally against LocalStack, so no real AWS account is needed and no costs occur.
