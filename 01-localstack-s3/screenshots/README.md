@@ -24,9 +24,9 @@ aws s3 ls s3://mein-erster-localstack-bucket
 Der Bucket und die Testdatei sind in der lokalen LocalStack-Umgebung vorhanden.
 
 ## Screenshots
-  **Docker-Version**    ![Docker-Version](01-docker-version.png) 
-  **LocalStack läuft**    ![LocalStack läuft](02-localstack-ready.png) 
-  **S3-Bucket und Upload**    ![S3-Bucket und Upload](03-s3-bucket-upload.png)
+  **Docker-Version** ![Docker-Version](01-docker-version.png) 
+  **LocalStack läuft** ![LocalStack läuft](02-localstack-ready.png) 
+  **S3-Bucket und Upload** ![S3-Bucket und Upload](03-s3-bucket-upload.png)
 
 ## Hinweis
 
