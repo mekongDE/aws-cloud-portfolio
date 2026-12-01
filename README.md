@@ -23,14 +23,14 @@ Prerequisites: Docker, AWS CLI, Terraform and a free LocalStack account. The aut
 
 Start LocalStack and point the AWS CLI to it:
 
-```powershell
+```text
 .\scripts\start-localstack.ps1
 . .\scripts\set-aws-env.ps1
 ```
 
 Stop LocalStack:
 
-```text
+```powershell
 docker compose down
 ```
 
