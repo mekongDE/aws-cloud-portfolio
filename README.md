@@ -14,3 +14,22 @@ Hands-on projects while I train as a cloud engineer. Everything runs locally wit
 ## Tools
 
 Docker, LocalStack, AWS CLI, PowerShell, Git
+
+## Quick start
+
+Prerequisites: Docker, AWS CLI, Terraform and a free LocalStack account. The auth token must be stored in the environment variable `LOCALSTACK_AUTH_TOKEN`. It is never part of this repository.
+
+Start LocalStack and point the AWS CLI to it:
+
+```powershell
+.\scripts\start-localstack.ps1
+. .\scripts\set-aws-env.ps1
+```
+
+Stop LocalStack:
+
+```powershell
+docker compose down
+```
+
+The helper scripts only contain dummy credentials for LocalStack.
