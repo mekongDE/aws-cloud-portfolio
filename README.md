@@ -30,7 +30,7 @@ Start LocalStack and point the AWS CLI to it:
 
 Stop LocalStack:
 
-```powershell
+```text
 docker compose down
 ```
 
