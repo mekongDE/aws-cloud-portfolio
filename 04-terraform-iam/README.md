@@ -74,4 +74,3 @@ Terraform created the bucket first. The policy followed once the bucket ARN was 
 
 - LocalStack does not strictly enforce IAM by default, so the policy is not tested for denied access here.
 - The role and bucket from the earlier CLI projects stay untouched. Terraform only manages its own four resources.
-'@ | Set-Content -Encoding utf8 README.md
