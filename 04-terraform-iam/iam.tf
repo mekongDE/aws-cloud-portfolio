@@ -5,7 +5,7 @@ data "aws_iam_policy_document" "trust" {
 
     principals {
       type        = "AWS"
-      identifiers = ["arn:aws:iam::000000000000:root"]
+      identifiers = ["arn:aws:iam::${var.trusted_account_id}:root"]
     }
   }
 }
@@ -27,12 +27,12 @@ data "aws_iam_policy_document" "s3_access" {
 }
 
 resource "aws_iam_role" "s3_role" {
-  name               = "tf-s3-bucket-role"
+  name = var.role_name
   assume_role_policy = data.aws_iam_policy_document.trust.json
 }
 
 resource "aws_iam_policy" "s3_policy" {
-  name   = "tf-s3-bucket-policy"
+  name = var.policy_name
   policy = data.aws_iam_policy_document.s3_access.json
 }
 
