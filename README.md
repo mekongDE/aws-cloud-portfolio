@@ -1,6 +1,6 @@
 # AWS Cloud Portfolio
 
-Hands-on projects while I train as a cloud engineer. Everything runs locally with LocalStack, so no AWS costs. The projects cover S3, IAM with least privilege and Infrastructure as Code with Terraform.
+Hands-on projects while I train as a cloud engineer. Everything runs locally with LocalStack, so no AWS costs. The projects cover S3, IAM with least privilege, and Infrastructure as Code with Terraform, including networking (VPC, subnets, security groups).
 
 ## Projects
 
