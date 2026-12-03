@@ -1,5 +1,7 @@
 # 01 – LocalStack and S3
 
+> **Note:** Everything runs locally against [LocalStack](https://www.localstack.cloud/) (AWS emulation). No real AWS account or resources are used.
+
 ## Goal
 
 Run [LocalStack](https://localstack.cloud/) locally with Docker, point the AWS CLI at it, and create an S3 bucket with a test upload. Everything runs locally, so no AWS account or costs are involved.
