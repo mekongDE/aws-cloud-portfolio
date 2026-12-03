@@ -27,12 +27,12 @@ data "aws_iam_policy_document" "s3_access" {
 }
 
 resource "aws_iam_role" "s3_role" {
-  name = var.role_name
+  name               = var.role_name
   assume_role_policy = data.aws_iam_policy_document.trust.json
 }
 
 resource "aws_iam_policy" "s3_policy" {
-  name = var.policy_name
+  name   = var.policy_name
   policy = data.aws_iam_policy_document.s3_access.json
 }
 
