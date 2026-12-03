@@ -1,5 +1,7 @@
 # 03 – Terraform Basics: S3 Bucket on LocalStack
 
+> **Note:** Everything runs locally against [LocalStack](https://www.localstack.cloud/) (AWS emulation). No real AWS account or resources are used.
+
 ## Goal
 
 Create and destroy AWS infrastructure with Terraform (Infrastructure as Code) instead of manual CLI commands. Everything runs locally against [LocalStack](https://localstack.cloud/), so no AWS account or costs are involved.
