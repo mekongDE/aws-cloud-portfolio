@@ -22,11 +22,32 @@ The policy is built with the `aws_iam_policy_document` data source and allows on
 
 The bucket ARN is not hard-coded. It comes from a reference to `aws_s3_bucket.this.arn`, so Terraform knows that the bucket has to exist before the policy.
 
+## Variables and outputs
+
+Names and the trusted account ID are not hard-coded. They are variables in `variables.tf`:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `bucket_name` | `terraform-iam-demo-bucket` | Name of the S3 bucket |
+| `role_name` | `tf-s3-bucket-role` | Name of the IAM role |
+| `policy_name` | `tf-s3-bucket-policy` | Name of the IAM policy |
+| `trusted_account_id` | `000000000000` | Account allowed to assume the role |
+
+The defaults match the earlier names, so adding variables did not change the existing infrastructure. They can be overridden, for example:
+
+```powershell
+terraform plan -var="bucket_name=my-other-bucket"
+```
+
+`outputs.tf` exposes `bucket_name`, `role_arn` and `policy_arn`. Run `terraform output` to read them.
+
 ## Files
 
 - `providers.tf`: AWS provider pointing to LocalStack
 - `main.tf`: S3 bucket
 - `iam.tf`: trust policy, access policy, role and attachment
+- `variables.tf`: input variables with defaults
+- `outputs.tf`: bucket name, role ARN and policy ARN
 
 ## Usage
 
@@ -34,6 +55,7 @@ The bucket ARN is not hard-coded. It comes from a reference to `aws_s3_bucket.th
 terraform init
 terraform plan
 terraform apply
+terraform output
 terraform destroy
 ```
 
@@ -64,7 +86,13 @@ Terraform created the bucket first. The policy followed once the bucket ARN was 
 
 ![bucket and attached policy verified with the AWS CLI](screenshots/03-iam-checks.png)
 
-### 3. Destroy and verification
+### 3. Outputs
+
+`terraform output` shows the bucket name and the ARNs of the role and policy.
+
+![terraform output](screenshots/03b-terraform-output.png)
+
+### 4. Destroy and verification
 
 ![terraform destroy part 1](screenshots/04-terraform-destroy-1.png)
 
