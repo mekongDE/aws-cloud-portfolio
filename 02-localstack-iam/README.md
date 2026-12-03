@@ -1,5 +1,7 @@
 # 02 – IAM Role with Least-Privilege S3 Access (LocalStack)
 
+> **Note:** Everything runs locally against [LocalStack](https://www.localstack.cloud/) (AWS emulation). No real AWS account or resources are used.
+
 ## Goal
 
 Create an IAM role that can only access **one specific S3 bucket**, following the principle of least privilege. Everything runs locally with [LocalStack](https://localstack.cloud/) and the AWS CLI, so no real AWS account or costs are involved.
