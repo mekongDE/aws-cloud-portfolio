@@ -1,40 +1,40 @@
-# 07 – GitHub Actions für Terraform
+# 07 – GitHub Actions for Terraform
 
-Ein Workflow prüft bei jedem Push auf `main` und bei jedem Pull Request, ob der Terraform-Code der Projekte 03 bis 05 sauber formatiert und gültig ist.
+A workflow checks on every push to `main` and on every pull request whether the Terraform code of projects 03 to 05 is properly formatted and valid.
 
-## Was geprüft wird
+## What Is Checked
 
-- `terraform fmt -check -recursive` über das gesamte Repo
-- `terraform init -backend=false` und `terraform validate` für `03-terraform-basics`, `04-terraform-iam` und `05-terraform-vpc` (Matrix, parallel)
+- `terraform fmt -check -recursive` across the whole repo
+- `terraform init -backend=false` and `terraform validate` for `03-terraform-basics`, `04-terraform-iam` and `05-terraform-vpc` (matrix, run in parallel)
 
-Der Workflow liegt unter [`.github/workflows/terraform.yml`](../.github/workflows/terraform.yml).
+The workflow is located at [`.github/workflows/terraform.yml`](../.github/workflows/terraform.yml).
 
-## Ergebnis
+## Result
 
-Erster Lauf, alles grün:
+First run, everything green:
 
-![Erfolgreicher Lauf](screenshots/01-actions-green.png)
+![Successful run](screenshots/01-actions-green.png)
 
-## Fehlerfall
+## Failure Case
 
-Eine falsch eingerückte Zeile in `05-terraform-vpc/variables.tf` lässt den `fmt`-Job fehlschlagen (Exit-Code 3 von `terraform fmt -check`). Die `validate`-Jobs bleiben grün, weil der Code gültig ist und nur die Formatierung nicht stimmt.
+An incorrectly indented line in `05-terraform-vpc/variables.tf` makes the `fmt` job fail (exit code 3 from `terraform fmt -check`). The `validate` jobs stay green because the code is valid and only the formatting is wrong.
 
-![fmt schlägt fehl](screenshots/02-actions-fmt-failed.png)
+![fmt fails](screenshots/02-actions-fmt-failed.png)
 
-Nach `terraform fmt -recursive` und einem neuen Commit läuft die Pipeline wieder durch:
+After running `terraform fmt -recursive` and pushing a new commit, the pipeline passes again:
 
-![Nach dem Fix](screenshots/03-actions-fixed.png)
+![After the fix](screenshots/03-actions-fixed.png)
 
-## Sicherheit
+## Security
 
-- Keine Secrets und keine AWS-Zugangsdaten im Workflow
-- `permissions: contents: read` (Minimalrechte)
-- `.terraform.lock.hcl` im Repo, damit `terraform init` die Provider per Hash prüft
-- `-backend=false`: es wird nichts deployt, nur geprüft
+- No secrets and no AWS credentials in the workflow
+- `permissions: contents: read` (least privilege)
+- `.terraform.lock.hcl` is committed, so `terraform init` verifies providers by hash
+- `-backend=false`: nothing is deployed, only checked
 
-## Gelernt
+## What I Learned
 
-- Aufbau eines Workflows (Trigger, Jobs, Steps)
-- Matrix-Strategie für mehrere Verzeichnisse
-- Pipeline als Qualitätsschranke vor `main`
-- Direkt auf `main` zu committen umgeht diese Schranke. Besser sind Branch und Pull Request mit Statusprüfung.
+- How a workflow is structured (triggers, jobs, steps)
+- Matrix strategy for multiple directories
+- A pipeline as a quality gate before `main`
+- Committing directly to `main` bypasses this gate. A branch and a pull request with a status check is the better approach.
