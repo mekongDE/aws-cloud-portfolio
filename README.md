@@ -16,7 +16,7 @@ Hands-on projects while I train as a cloud engineer. Everything runs locally wit
 
 ## Tools
 
-Docker, LocalStack, AWS CLI, Terraform, Kubernetes (kind, kubectl), PowerShell, Git
+Docker, LocalStack, AWS CLI, Terraform, Kubernetes (kind, kubectl), PowerShell, Git, GitHub Actions
 
 ## Quick start
 
