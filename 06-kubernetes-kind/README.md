@@ -1,18 +1,18 @@
-# 06 – Kubernetes lokal mit kind
+# 06 – Local Kubernetes with kind
 
 > **Note:** Everything runs locally against [LocalStack](https://www.localstack.cloud/) (AWS emulation). No real AWS account or resources are used.
 
-Lokaler Kubernetes-Cluster mit kind (Kubernetes in Docker). Darauf läuft ein nginx-Deployment mit zwei Replikas, das über einen Service und port-forward erreichbar ist.
+A local Kubernetes cluster built with kind (Kubernetes in Docker). It runs an nginx deployment with two replicas, reachable through a Service and `kubectl port-forward`.
 
-## Umgebung
+## Environment
 
 - Windows, Docker Desktop
 - kind v0.33.0, Kubernetes v1.37.0
 - kubectl
 
-## Ablauf
+## Steps
 
-### 1. Cluster erstellen
+### 1. Create the cluster
 
 ```powershell
 kind create cluster --name portfolio
@@ -20,12 +20,12 @@ kubectl cluster-info --context kind-portfolio
 kubectl get nodes
 ```
 
-![Cluster erstellen](screenshots/01-cluster-create.png)
-![Node Ready](screenshots/02-nodes-ready.png)
+![Create cluster](screenshots/01-cluster-create.png)
+![Node ready](screenshots/02-nodes-ready.png)
 
-Direkt nach dem Start steht der Node kurz auf NotReady, bis das CNI bereit ist. Nach etwa einer Minute ist er Ready.
+Right after startup the node shows `NotReady` for a short time until the CNI is ready. After about a minute it becomes `Ready`.
 
-### 2. Deployment und Service
+### 2. Deployment and Service
 
 ```powershell
 kubectl apply -f deployment.yaml
@@ -35,39 +35,39 @@ kubectl get pods -o wide
 kubectl get svc
 ```
 
-- `deployment.yaml`: nginx:1.27 mit 2 Replikas
-- `service.yaml`: ClusterIP-Service auf Port 80
+- `deployment.yaml`: nginx:1.27 with 2 replicas
+- `service.yaml`: ClusterIP Service on port 80
 
-![Deployment, Pods, Service](screenshots/03-deployment-pods-svc.png)
+![Deployment, pods, service](screenshots/03-deployment-pods-svc.png)
 
-### 3. Zugriff per port-forward
+### 3. Access with port-forward
 
 ```powershell
 kubectl port-forward svc/web 8080:80
 ```
 
 ![port-forward](screenshots/04-port-forward.png)
-![nginx im Browser](screenshots/05-browser-nginx.png)
+![nginx in the browser](screenshots/05-browser-nginx.png)
 
-### 4. Self-Healing
+### 4. Self-healing
 
-Ein Pod wird gelöscht, das Deployment erstellt automatisch einen neuen und hält die Zahl der Replikas bei 2.
+When a pod is deleted, the Deployment automatically creates a new one and keeps the replica count at 2.
 
 ```powershell
 kubectl delete pod <pod-name>
 kubectl get pods
 ```
 
-![Self-Healing](screenshots/06-self-healing.png)
+![Self-healing](screenshots/06-self-healing.png)
 
-## Aufräumen
+## Cleanup
 
 ```powershell
 kind delete cluster --name portfolio
 ```
 
-## Gelernt
+## What I Learned
 
-- Unterschied zwischen Deployment (gewünschter Zustand) und Pod (laufende Instanz)
-- Service als stabiler Zugangspunkt für wechselnde Pods
-- Der Deployment-Controller gleicht den Ist-Zustand laufend mit dem Soll-Zustand ab
+- The difference between a Deployment (desired state) and a Pod (running instance)
+- A Service as a stable access point for changing pods
+- The Deployment controller continuously reconciles the actual state with the desired state
