@@ -1,7 +1,5 @@
 # 06 – Local Kubernetes with kind
 
-> **Note:** Everything runs locally against [LocalStack](https://www.localstack.cloud/) (AWS emulation). No real AWS account or resources are used.
-
 A local Kubernetes cluster built with kind (Kubernetes in Docker). It runs an nginx deployment with two replicas, reachable through a Service and `kubectl port-forward`.
 
 ## Environment
