@@ -12,6 +12,7 @@ Hands-on projects while I train as a cloud engineer. Everything runs locally wit
 | 04 | [Terraform IAM](04-terraform-iam/) | Bucket, IAM role and least-privilege policy as code on LocalStack |
 | 05 | [Terraform VPC](05-terraform-vpc/) | VPC with public/private subnets, internet gateway, route tables and layered security groups |
 | 06 | [Kubernetes with kind](06-kubernetes-kind/) | Local Kubernetes cluster, Deployment with 2 replicas, Service, port-forward, self-healing |
+| 07 | [GitHub Actions](07-github-actions/) | CI for Terraform: fmt check and validate with a matrix over three projects |
 
 ## Tools
 
