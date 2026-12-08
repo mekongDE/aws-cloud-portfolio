@@ -1,6 +1,6 @@
 # AWS Cloud Portfolio
 
-Hands-on projects while I train as a cloud engineer. Everything runs locally with LocalStack, so no AWS costs. The projects cover S3, IAM with least privilege, Infrastructure as Code with Terraform, including networking (VPC, subnets, security groups) and container orchestration with Kubernetes (kind).
+Hands-on projects while I train as a cloud engineer. Everything runs locally with LocalStack or Docker, so no AWS costs. The projects cover S3, IAM with least privilege, Infrastructure as Code with Terraform, including networking (VPC, subnets, security groups), container orchestration with Kubernetes (kind), CI with GitHub Actions and monitoring with Prometheus and Grafana.
 
 ## Projects
 
@@ -13,10 +13,11 @@ Hands-on projects while I train as a cloud engineer. Everything runs locally wit
 | 05 | [Terraform VPC](05-terraform-vpc/) | VPC with public/private subnets, internet gateway, route tables and layered security groups |
 | 06 | [Kubernetes with kind](06-kubernetes-kind/) | Local Kubernetes cluster, Deployment with 2 replicas, Service, port-forward, self-healing |
 | 07 | [GitHub Actions](07-github-actions/) | CI for Terraform: fmt check and validate with a matrix over three projects |
+| 08 | [Monitoring](08-monitoring/) | Prometheus, Grafana and node-exporter with Docker Compose, provisioned data source, Node Exporter Full dashboard |
 
 ## Tools
 
-Docker, LocalStack, AWS CLI, Terraform, Kubernetes (kind, kubectl), PowerShell, Git, GitHub Actions
+Docker, Docker Compose, LocalStack, AWS CLI, Terraform, Kubernetes (kind, kubectl), Prometheus, Grafana, PowerShell, Git, GitHub Actions
 
 ## Quick start
 
