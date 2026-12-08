@@ -1,6 +1,6 @@
 # AWS Cloud Portfolio
 
-Hands-on projects while I train as a cloud engineer. Everything runs locally with LocalStack, so no AWS costs. The projects cover S3, IAM with least privilege, and Infrastructure as Code with Terraform, including networking (VPC, subnets, security groups).
+Hands-on projects while I train as a cloud engineer. Everything runs locally with LocalStack, so no AWS costs. The projects cover S3, IAM with least privilege, Infrastructure as Code with Terraform, including networking (VPC, subnets, security groups) and container orchestration with Kubernetes (kind).
 
 ## Projects
 
@@ -11,10 +11,11 @@ Hands-on projects while I train as a cloud engineer. Everything runs locally wit
 | 03 | [Terraform Basics](03-terraform-basics) | Infrastructure as Code, S3 |
 | 04 | [Terraform IAM](04-terraform-iam/) | Bucket, IAM role and least-privilege policy as code on LocalStack |
 | 05 | [Terraform VPC](05-terraform-vpc/) | VPC with public/private subnets, internet gateway, route tables and layered security groups |
+| 06 | [Kubernetes with kind](06-kubernetes-kind/) | Local Kubernetes cluster, Deployment with 2 replicas, Service, port-forward, self-healing |
 
 ## Tools
 
-Docker, LocalStack, AWS CLI, Terraform, PowerShell, Git
+Docker, LocalStack, AWS CLI, Terraform, Kubernetes (kind, kubectl), PowerShell, Git
 
 ## Quick start
 
