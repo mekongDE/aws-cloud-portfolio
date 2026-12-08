@@ -1,5 +1,7 @@
 # 06 – Kubernetes lokal mit kind
 
+> **Note:** Everything runs locally against [LocalStack](https://www.localstack.cloud/) (AWS emulation). No real AWS account or resources are used.
+
 Lokaler Kubernetes-Cluster mit kind (Kubernetes in Docker). Darauf läuft ein nginx-Deployment mit zwei Replikas, das über einen Service und port-forward erreichbar ist.
 
 ## Umgebung
